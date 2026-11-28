@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T21:14:18.251Z",
+  "updatedAt": "2026-11-28T20:00:17.774Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -40,7 +40,7 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 30,
-      "gross": 126.8,
+      "gross": 127,
       "pinned": [
         "budget"
       ]
@@ -53,7 +53,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 13.2
+      "gross": 23.7
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji (2026 sequel)",
