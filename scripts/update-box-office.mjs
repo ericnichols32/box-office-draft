@@ -43,6 +43,10 @@ const DEEP_CHART_ROWS = 60;
 // Refusing that forever locks in the bad number, so a lower reading repeated
 // this many runs is treated as a correction rather than a glitch.
 const LOWER_CONFIRM_RUNS = 3;
+// A held jump must also be able to resolve itself. An opening figure growing
+// into a cumulative total is a legitimate multi-fold rise, and the release-year
+// guard already blocks the wrong-film matches this ceiling used to catch.
+const JUMP_CONFIRM_RUNS = 2;
 const MAX_NEW_LOOKUPS_PER_RUN = 12;
 const BUDGET_CHANGE_FLAG_PCT = 0.15;
 
@@ -72,11 +76,12 @@ export function grossDecision(prev, next, elapsedDays) {
 }
 
 /**
- * Tracks a repeated lower reading. One is noise; the same lower figure several
- * runs running is the source correcting itself, and must eventually be taken.
+ * Tracks a repeated reading the guards declined. One is noise; the same figure
+ * several runs running is the source being right and the stored value wrong,
+ * and must eventually be taken — in either direction.
  * @param {{value:number,runs:number}|undefined} pending
  */
-export function confirmLower(pending, next, runsNeeded = LOWER_CONFIRM_RUNS) {
+export function confirmRepeat(pending, next, runsNeeded) {
   const sameReading = pending && Math.abs(pending.value - next) <= Math.max(1, pending.value * 0.01);
   const updated = sameReading ? { value: next, runs: pending.runs + 1 } : { value: next, runs: 1 };
   return updated.runs >= runsNeeded ? { accept: true, pending: null } : { accept: false, pending: updated };
@@ -128,9 +133,10 @@ async function main() {
       if (d.accept) {
         entry.gross = found.gross;
         delete entry.pendingLower;
+        delete entry.pendingJump;
         changed++;
       } else if (d.reason === 'gross-decreased') {
-        const c = confirmLower(entry.pendingLower, found.gross);
+        const c = confirmRepeat(entry.pendingLower, found.gross, LOWER_CONFIRM_RUNS);
         if (c.accept) {
           flags.push({ id, kind: 'gross-corrected-down', detail: `${entry.gross} -> ${found.gross} (same lower figure ${LOWER_CONFIRM_RUNS} runs running)` });
           entry.gross = found.gross;
@@ -141,7 +147,16 @@ async function main() {
           flags.push({ id, kind: 'gross-decreased', detail: `${entry.gross} -> ${found.gross}; kept ${entry.gross} (${c.pending.runs}/${LOWER_CONFIRM_RUNS})` });
         }
       } else if (d.reason === 'gross-jump') {
-        flags.push({ id, kind: d.reason, detail: `${entry.gross} -> ${found.gross}; kept ${entry.gross}` });
+        const c = confirmRepeat(entry.pendingJump, found.gross, JUMP_CONFIRM_RUNS);
+        if (c.accept) {
+          flags.push({ id, kind: 'gross-jump-confirmed', detail: `${entry.gross} -> ${found.gross} (same figure ${JUMP_CONFIRM_RUNS} runs running)` });
+          entry.gross = found.gross;
+          delete entry.pendingJump;
+          changed++;
+        } else {
+          entry.pendingJump = c.pending;
+          flags.push({ id, kind: 'gross-jump', detail: `${entry.gross} -> ${found.gross}; kept ${entry.gross} (${c.pending.runs}/${JUMP_CONFIRM_RUNS})` });
+        }
       }
     }
 

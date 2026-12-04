@@ -168,7 +168,7 @@ const roster: DraftData = {
     },
     {
       id: 'hunger-games-sequel',
-      title: 'Hunger Games Sequel',
+      title: 'Hunger Games Sunrise',
       releaseDate: 'Nov 20',
       budget: null,
       gross: null,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T15:04:08.419Z",
+  "updatedAt": "2026-12-04T12:36:06.059Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -40,7 +40,7 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 30,
-      "gross": 134.7,
+      "gross": 134.8,
       "pinned": [
         "budget"
       ]
@@ -53,7 +53,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 64
+      "gross": 65
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji (2026 sequel)",
@@ -111,7 +111,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 76
+      "gross": 430.7
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -201,13 +201,7 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg"
     }
   ],
-  "flags": [
-    {
-      "id": "hunger-games-sequel",
-      "kind": "gross-jump",
-      "detail": "76 -> 427.3; kept 76"
-    }
-  ],
+  "flags": [],
   "candidateBudgets": {
     "minionsampmonsters": null,
     "hoppers": 150,
