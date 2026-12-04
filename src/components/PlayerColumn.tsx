@@ -61,6 +61,13 @@ export const PlayerColumn: React.FC<Props> = ({
   const released = countReleased(movies);
   const incomplete = movies.filter((m) => needsFigures(m)).length;
 
+  // Each column total covers every film that has that figure. Profit stays the
+  // scored total, so a film with a budget but no gross yet (Godzilla Minus
+  // Zero) counts against Budget without yet contributing Profit — which is why
+  // gross minus 2.5x budget will not tally exactly until everything is out.
+  const budgetTotal = movies.reduce((sum, m) => sum + (m.budget ?? 0), 0);
+  const grossTotal = movies.reduce((sum, m) => sum + (m.gross ?? 0), 0);
+
   return (
     <div className={`player-column ${isLeading ? 'leading' : ''}`}>
       <div className="player-header">
@@ -91,6 +98,26 @@ export const PlayerColumn: React.FC<Props> = ({
             onPosterChange={onPosterChange}
           />
         ))}
+      </div>
+
+      <div className="column-totals">
+        <span className="column-totals-label">Totals</span>
+        <div className="movie-figures">
+          <div className="movie-stat">
+            <span className="stat-label">Budget</span>
+            <span className="stat-value">{fmt(budgetTotal)}</span>
+          </div>
+          <div className="movie-stat">
+            <span className="stat-label">Gross</span>
+            <span className="stat-value">{fmt(grossTotal)}</span>
+          </div>
+          <div className="movie-stat">
+            <span className="stat-label">Profit</span>
+            <span className={`stat-value ${movieTotal >= 0 ? 'profit-positive' : 'profit-negative'}`}>
+              {fmt(movieTotal)}
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );
