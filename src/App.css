@@ -886,6 +886,17 @@ html, body {
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 40px;
+  /* Same width as one player column: the two-column grid above splits the row
+     with a 24px gap, so one column is half of what is left. Centred. */
+  max-width: calc((100% - 24px) / 2);
+  margin-inline: auto;
+}
+
+/* Below the breakpoint the columns stack full width, so this does too. */
+@media (max-width: 900px) {
+  .combined-list {
+    max-width: none;
+  }
 }
 
 .combined-header {
