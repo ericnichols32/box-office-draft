@@ -185,7 +185,11 @@ export const MovieRow: React.FC<Props> = ({
   };
 
   return (
-    <div className={`movie-row ${movie.isBomb ? 'bomb-row' : ''} ${incomplete ? 'needs-data' : ''}`}>
+    <div
+      className={`movie-row ${movie.isBomb ? 'bomb-row' : ''} ${incomplete ? 'needs-data' : ''} ${
+        owner ? `owner-row-${owner}` : ''
+      }`}
+    >
       {rank != null && <div className="movie-rank">{rank}</div>}
 
       {/* Poster with hover upload overlay */}

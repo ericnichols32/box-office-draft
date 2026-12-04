@@ -947,6 +947,34 @@ html, body {
   border: 1px solid rgba(192, 140, 255, 0.35);
 }
 
+/* Tint the whole row by owner, so a run of picks reads as one block. */
+.combined-list .movie-row.owner-row-eric {
+  background: rgba(110, 168, 255, 0.15);
+}
+
+.combined-list .movie-row.owner-row-evan {
+  background: rgba(192, 140, 255, 0.15);
+}
+
+.combined-list .movie-row.owner-row-eric:hover {
+  background: rgba(110, 168, 255, 0.24);
+}
+
+.combined-list .movie-row.owner-row-evan:hover {
+  background: rgba(192, 140, 255, 0.24);
+}
+
+/* A film still missing figures keeps its warning tint over the owner colour. */
+.combined-list .movie-row.needs-data.owner-row-eric,
+.combined-list .movie-row.needs-data.owner-row-evan {
+  background: rgba(245, 200, 66, 0.08);
+}
+
+.combined-list .movie-row.needs-data.owner-row-eric:hover,
+.combined-list .movie-row.needs-data.owner-row-evan:hover {
+  background: rgba(245, 200, 66, 0.14);
+}
+
 /* ── Footer ── */
 .app-footer {
   border-top: 1px solid var(--border);
