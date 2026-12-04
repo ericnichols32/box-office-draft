@@ -232,6 +232,8 @@ async function main() {
     const d = grossDecision(c.gross, found.gross, elapsedDays);
     if (d.accept) c.gross = found.gross;
     if (c.budget === null && found.budget !== null) c.budget = found.budget;
+    // A discovered film starts with no date; fill it so the row is not blank.
+    if (!c.releaseDate && found.releaseDate) c.releaseDate = found.releaseDate;
     if (!c.posterUrl) {
       const { posterUrl } = await fetchPosterUrl(`${c.title} ${SEASON} film`);
       c.posterUrl = posterUrl;

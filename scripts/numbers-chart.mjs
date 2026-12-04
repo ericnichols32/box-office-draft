@@ -30,7 +30,13 @@ export async function fetchNumbersChart(year) {
     rows.push({
       rank: rows.length + 1,
       // Strip the bracketed original-language title some rows carry.
-      title: m[1].replace(/\s*\([^)]*[^\x00-\x7F][^)]*\)\s*$/, '').trim(),
+      title: m[1]
+        // Drop a trailing original-language parenthetical, closed or cut off
+        // mid-word by the chart's own truncation.
+        .replace(/\s*\([^)]*\)\s*$/, '')
+        .replace(/\s*\([^)]*$/, '')
+        .replace(/[.…]+$/, '')
+        .trim(),
       gross: Math.round((gross / 1_000_000) * 100) / 100,
     });
   }

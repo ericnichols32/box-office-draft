@@ -31,7 +31,8 @@ function clean(value) {
     // &nbsp; between the number and its unit is common and silently turned
     // "$2.335 billion" into 2.335 until it was handled here.
     .replace(/&nbsp;|&#160;|&thinsp;|&#8239;/gi, ' ')
-    .replace(/\{\{(?:US\$|currency|val)\|([^}|]*)(?:\|[^}]*)?\}\}/gi, '$1')
+    .replace(/\{\{\s*(?:USD|US\$)\s*\|\s*([^}|]*)(?:\|[^}]*)?\}\}/gi, '$$$1')
+    .replace(/\{\{(?:currency|val)\|([^}|]*)(?:\|[^}]*)?\}\}/gi, '$1')
     .replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/'{2,}/g, '')
@@ -59,6 +60,37 @@ export function parseMoneyMillions(text) {
   // A bare "$1,013,000,000" style figure with no unit word.
   if (!unit) return low > 1_000_000 ? low / 1_000_000 : low;
   return Math.round(low * scale * 100) / 100;
+}
+
+const MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/**
+ * Pulls a release date out of an infobox's {{Film date}} entries as "MMM D".
+ *
+ * A film often lists a festival premiere before its general release — You Can
+ * See Everything played Telluride on Sep 6 and opened Oct 16 — so the United
+ * States date is preferred, falling back to the last date listed, which is the
+ * general release rather than the premiere.
+ */
+export function parseReleaseDate(text) {
+  if (!text) return null;
+  const dates = [...text.matchAll(/\{\{\s*Film date\s*\|([^}]*)\}\}/gi)]
+    .flatMap((m) => {
+      const parts = m[1].split('|').map((x) => x.trim());
+      const out = [];
+      for (let i = 0; i + 2 < parts.length + 1; i++) {
+        const y = Number(parts[i]), mo = Number(parts[i + 1]), d = Number(parts[i + 2]);
+        if (y > 1900 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          out.push({ month: mo, day: d, label: (parts[i + 3] ?? '').toLowerCase() });
+          i += 2;
+        }
+      }
+      return out;
+    });
+  if (!dates.length) return null;
+  const us = dates.find((x) => x.label.includes('united states'));
+  const pick = us ?? dates[dates.length - 1];
+  return `${MONTH_ABBR[pick.month - 1]} ${pick.day}`;
 }
 
 function infoboxField(wikitext, name) {
@@ -118,7 +150,8 @@ export async function fetchFigures(query, year) {
       }
       const budget = parseMoneyMillions(infoboxField(wikitext, 'budget'));
       const gross = parseMoneyMillions(infoboxField(wikitext, 'gross'));
-      if (budget !== null || gross !== null) return { article: title, budget, gross };
+      const releaseDate = parseReleaseDate(infoboxField(wikitext, 'released'));
+      if (budget !== null || gross !== null) return { article: title, budget, gross, releaseDate };
     }
     return fallback ?? { article: candidates[0] ?? null, budget: null, gross: null };
   } catch (err) {

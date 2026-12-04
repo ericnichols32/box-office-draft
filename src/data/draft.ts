@@ -95,8 +95,8 @@ const roster: DraftData = {
     },
     {
       id: 'jumanji-sequel',
-      title: 'Jumanji Sequel',
-      releaseDate: 'Dec 11',
+      title: 'Jumanji Open World',
+      releaseDate: 'Dec 25',
       budget: null,
       gross: null,
     },

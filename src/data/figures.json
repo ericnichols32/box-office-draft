@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:36:06.059Z",
+  "updatedAt": "2026-12-04T12:56:49.714Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -48,7 +48,10 @@
     "godzilla-minus-zero": {
       "searchTitle": "Godzilla Minus Zero",
       "budget": 18,
-      "gross": null
+      "gross": 125.4,
+      "pinned": [
+        "budget"
+      ]
     },
     "focker-in-law": {
       "searchTitle": "Focker In Law",
@@ -56,7 +59,7 @@
       "gross": 65
     },
     "jumanji-sequel": {
-      "searchTitle": "Jumanji (2026 sequel)",
+      "searchTitle": "Jumanji: Open World",
       "budget": null,
       "gross": null
     },
@@ -187,7 +190,7 @@
     {
       "id": "youcanseeeverything",
       "title": "You Can See Everything",
-      "releaseDate": "",
+      "releaseDate": "Oct 16",
       "budget": 7,
       "gross": 118,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
@@ -195,7 +198,7 @@
     {
       "id": "verity",
       "title": "Verity",
-      "releaseDate": "",
+      "releaseDate": "Oct 2",
       "budget": 40,
       "gross": 182,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg"
