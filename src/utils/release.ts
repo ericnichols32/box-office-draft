@@ -23,6 +23,24 @@ export function isReleased(releaseDate: string, now: Date = new Date()): boolean
   return !isNaN(parsed.getTime()) && parsed <= now;
 }
 
+/**
+ * Sortable release date. Anything unparseable sorts last rather than jumping to
+ * the top of the column.
+ */
+export function releaseTime(releaseDate: string): number {
+  if (!releaseDate) return Number.POSITIVE_INFINITY;
+
+  const parts = releaseDate.trim().split(/\s+/);
+  if (parts.length === 2) {
+    const month = MONTHS[parts[0]];
+    const day = parseInt(parts[1], 10);
+    if (month !== undefined && !isNaN(day)) return new Date(SEASON_YEAR, month, day).getTime();
+  }
+
+  const parsed = new Date(releaseDate);
+  return isNaN(parsed.getTime()) ? Number.POSITIVE_INFINITY : parsed.getTime();
+}
+
 // A film already in theatres but still missing figures needs a human to go look
 // the number up — silently showing a dash is how a real bomb stays hidden.
 export function needsFigures(

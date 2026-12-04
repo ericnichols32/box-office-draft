@@ -4,6 +4,7 @@ import { draftData } from './data/draft';
 import { PlayerColumn } from './components/PlayerColumn';
 import { BonusSection } from './components/BonusSection';
 import { MissedMovies } from './components/MissedMovies';
+import { SORT_OPTIONS, defaultDirFor, type SortKey, type SortDir } from './utils/sortMovies';
 import type { Movie, PredictionBonus } from './types';
 
 type MovieOverrides = Record<string, { budget?: number | null; gross?: number | null; customPoster?: string | null }>;
@@ -78,6 +79,18 @@ function App() {
   const [movieOverrides, setMovieOverrides] = useState<MovieOverrides>(loadMovieOverrides);
   const [bonusOverrides, setBonusOverrides] = useState<BonusOverrides>(loadBonusOverrides);
   const [missedOverrides, setMissedOverrides] = useState<MissedOverrides>(loadMissedOverrides);
+  const [sortKey, setSortKey] = useState<SortKey>('release');
+  const [sortDir, setSortDir] = useState<SortDir>('asc');
+
+  // Clicking the column you are already sorted by flips the direction.
+  const handleSort = (key: SortKey) => {
+    if (key === sortKey) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir(defaultDirFor(key));
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem('draft_overrides', JSON.stringify(movieOverrides));
@@ -131,6 +144,22 @@ function App() {
       </header>
 
       <main className="app-main">
+        <div className="sort-bar" role="group" aria-label="Sort picks by">
+          <span className="sort-bar-label">Sort by</span>
+          {SORT_OPTIONS.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`sort-option ${sortKey === opt.key ? 'active' : ''}`}
+              aria-pressed={sortKey === opt.key}
+              onClick={() => handleSort(opt.key)}
+            >
+              {opt.label}
+              {sortKey === opt.key && <span className="sort-arrow">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+            </button>
+          ))}
+        </div>
+
         <div className="columns">
           <PlayerColumn
             playerName="Eric"
@@ -141,6 +170,8 @@ function App() {
             onBudgetChange={handleMovieChange('budget')}
             onGrossChange={handleMovieChange('gross')}
             onPosterChange={handlePosterChange}
+            sortKey={sortKey}
+            sortDir={sortDir}
           />
           <PlayerColumn
             playerName="Evan"
@@ -151,6 +182,8 @@ function App() {
             onBudgetChange={handleMovieChange('budget')}
             onGrossChange={handleMovieChange('gross')}
             onPosterChange={handlePosterChange}
+            sortKey={sortKey}
+            sortDir={sortDir}
           />
         </div>
 

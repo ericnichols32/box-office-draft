@@ -785,6 +785,62 @@ html, body {
   white-space: nowrap;
 }
 
+/* ── Sort bar ── */
+.sort-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sort-bar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.sort-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sort-option:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+
+.sort-option.active {
+  color: var(--gold);
+  border-color: rgba(245, 200, 66, 0.5);
+  background: rgba(245, 200, 66, 0.1);
+}
+
+.sort-option:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sort-arrow {
+  font-size: 11px;
+  line-height: 1;
+}
+
 /* ── Footer ── */
 .app-footer {
   border-top: 1px solid var(--border);

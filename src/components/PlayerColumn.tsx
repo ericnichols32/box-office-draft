@@ -1,6 +1,7 @@
 import type { Movie, PredictionBonus } from '../types';
 import { MovieRow } from './MovieRow';
 import { isReleased, needsFigures } from '../utils/release';
+import { sortMovies, type SortKey, type SortDir } from '../utils/sortMovies';
 
 interface Props {
   playerName: string;
@@ -11,6 +12,8 @@ interface Props {
   onBudgetChange: (id: string, val: number | null) => void;
   onGrossChange: (id: string, val: number | null) => void;
   onPosterChange: (id: string, dataUrl: string) => void;
+  sortKey: SortKey;
+  sortDir: SortDir;
 }
 
 function calcProfit(movie: Movie): number | null {
@@ -38,6 +41,8 @@ export const PlayerColumn: React.FC<Props> = ({
   onBudgetChange,
   onGrossChange,
   onPosterChange,
+  sortKey,
+  sortDir,
 }) => {
   const movieTotal = movies.reduce((sum, m) => {
     const p = calcProfit(m);
@@ -77,7 +82,7 @@ export const PlayerColumn: React.FC<Props> = ({
       </div>
 
       <div className="movies-list">
-        {movies.map((movie) => (
+        {sortMovies(movies, sortKey, sortDir).map((movie) => (
           <MovieRow
             key={movie.id}
             movie={movie}
