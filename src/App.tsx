@@ -5,6 +5,7 @@ import { PlayerColumn } from './components/PlayerColumn';
 import { BonusSection } from './components/BonusSection';
 import { MissedMovies } from './components/MissedMovies';
 import { SORT_OPTIONS, defaultDirFor, type SortKey, type SortDir } from './utils/sortMovies';
+import { CombinedList } from './components/CombinedList';
 import type { Movie, PredictionBonus } from './types';
 
 type MovieOverrides = Record<string, { budget?: number | null; gross?: number | null; customPoster?: string | null }>;
@@ -81,6 +82,7 @@ function App() {
   const [missedOverrides, setMissedOverrides] = useState<MissedOverrides>(loadMissedOverrides);
   const [sortKey, setSortKey] = useState<SortKey>('release');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const [combined, setCombined] = useState(false);
 
   // Clicking the column you are already sorted by flips the direction.
   const handleSort = (key: SortKey) => {
@@ -158,8 +160,32 @@ function App() {
               {sortKey === opt.key && <span className="sort-arrow">{sortDir === 'asc' ? '↑' : '↓'}</span>}
             </button>
           ))}
+          <span className="sort-bar-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`sort-option view-toggle ${combined ? 'active' : ''}`}
+            aria-pressed={combined}
+            onClick={() => setCombined((v) => !v)}
+            title={combined ? 'Show Eric and Evan in separate columns' : 'Merge both lists into one'}
+          >
+            {combined ? '▭ Two Columns' : '▤ One List'}
+          </button>
         </div>
 
+        {combined ? (
+          <CombinedList
+            ericMovies={ericMovies}
+            evanMovies={evanMovies}
+            bonuses={bonuses}
+            ericTotal={ericTotal}
+            evanTotal={evanTotal}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onBudgetChange={handleMovieChange('budget')}
+            onGrossChange={handleMovieChange('gross')}
+            onPosterChange={handlePosterChange}
+          />
+        ) : (
         <div className="columns">
           <PlayerColumn
             playerName="Eric"
@@ -186,6 +212,7 @@ function App() {
             sortDir={sortDir}
           />
         </div>
+        )}
 
         <BonusSection bonuses={bonuses} onGrossChange={handleBonusGrossChange} />
 

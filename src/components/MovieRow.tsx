@@ -5,6 +5,7 @@ import { needsFigures, isReleased } from '../utils/release';
 interface Props {
   movie: Movie;
   rank?: number;              // shows a rank badge (Top Missed Movies)
+  owner?: 'eric' | 'evan';    // shows whose pick it is (combined view)
   noLocalPoster?: boolean;    // skip the /posters/{id}.jpg lookup for user-entered movies
   onBudgetChange: (id: string, val: number | null) => void;
   onGrossChange: (id: string, val: number | null) => void;
@@ -141,6 +142,7 @@ const EditText: React.FC<EditTextProps> = ({ value, placeholder, className, onSa
 export const MovieRow: React.FC<Props> = ({
   movie,
   rank,
+  owner,
   noLocalPoster,
   onBudgetChange,
   onGrossChange,
@@ -238,6 +240,7 @@ export const MovieRow: React.FC<Props> = ({
           ) : (
             <div className="movie-date">{movie.releaseDate}</div>
           )}
+          {owner && <span className={`owner-badge owner-${owner}`}>{owner === 'eric' ? 'Eric' : 'Evan'}</span>}
           {incomplete && (
             <span className="needs-data-flag" title="Released, but figures are missing — click Add to enter them">
               ⚠ needs figures

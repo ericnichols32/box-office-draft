@@ -872,6 +872,81 @@ html, body {
   color: var(--text);
 }
 
+/* ── Combined (one-list) view ── */
+.sort-bar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.combined-list {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.combined-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.combined-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+}
+
+.combined-player + .combined-player {
+  border-left: 1px solid var(--border);
+}
+
+.combined-player-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.combined-player-total {
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.combined-player.leading .combined-player-name,
+.combined-player.leading .combined-player-total {
+  color: var(--gold);
+}
+
+/* Whose pick each row is. */
+.owner-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.owner-eric {
+  color: #6ea8ff;
+  background: rgba(110, 168, 255, 0.12);
+  border: 1px solid rgba(110, 168, 255, 0.35);
+}
+
+.owner-evan {
+  color: #c08cff;
+  background: rgba(192, 140, 255, 0.12);
+  border: 1px solid rgba(192, 140, 255, 0.35);
+}
+
 /* ── Footer ── */
 .app-footer {
   border-top: 1px solid var(--border);
