@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:27:07.333Z",
+  "updatedAt": "2026-12-06T20:29:01.374Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -25,7 +25,7 @@
     "spiderman-bnd": {
       "searchTitle": "Spider-Man: Brand New Day",
       "budget": 225,
-      "gross": 2524
+      "gross": 2533
     },
     "paw-patrol-dino": {
       "searchTitle": "PAW Patrol: The Dino Movie",
@@ -40,14 +40,10 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 40,
-      "gross": 134.8,
+      "gross": 135.8,
       "pinned": [
         "budget"
-      ],
-      "pendingLower": {
-        "value": 133.4,
-        "runs": 1
-      }
+      ]
     },
     "godzilla-minus-zero": {
       "searchTitle": "Godzilla Minus Zero",
@@ -60,7 +56,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 68.8
+      "gross": 90.5
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
@@ -118,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 440
+      "gross": 502.3
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -176,6 +172,14 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"
     },
     {
+      "id": "thehungergamessunriseon",
+      "title": "The Hunger Games: Sunrise on",
+      "releaseDate": "Nov 20",
+      "budget": 150,
+      "gross": 502.35,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
+    },
+    {
       "id": "kings-warden",
       "title": "The King's Warden",
       "releaseDate": "Feb 4",
@@ -184,35 +188,32 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/The_King%27s_Warden_film_poster.png"
     },
     {
+      "id": "youcanseeeverything",
+      "title": "You Can See Everything",
+      "releaseDate": "Oct 16",
+      "budget": 7,
+      "gross": 120,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
+    },
+    {
       "id": "scream-7",
       "title": "Scream 7",
       "releaseDate": "Feb 27",
       "budget": 45,
       "gross": 214,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/Scream_7_%28poster%29.jpg"
-    },
-    {
-      "id": "youcanseeeverything",
-      "title": "You Can See Everything",
-      "releaseDate": "Oct 16",
-      "budget": 7,
-      "gross": 119,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
-    },
-    {
-      "id": "verity",
-      "title": "Verity",
-      "releaseDate": "Oct 2",
-      "budget": 40,
-      "gross": 182,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg"
     }
   ],
   "flags": [
     {
-      "id": "clayface",
-      "kind": "gross-decreased",
-      "detail": "134.8 -> 133.4; kept 134.8 (1/3)"
+      "id": "thehungergamessunriseon",
+      "kind": "new-missed-film",
+      "detail": "The Hunger Games: Sunrise on joined at +$127.4M"
+    },
+    {
+      "id": "verity",
+      "kind": "dropped-missed-film",
+      "detail": "Verity fell off the list"
     }
   ],
   "candidateBudgets": {
@@ -264,6 +265,7 @@
     "wildwood": 100,
     "thehungergamessunriseon": 150,
     "ebenezer": 38,
-    "thecatinthehat": 86
+    "thecatinthehat": 86,
+    "disneyshexed": 200
   }
 }
