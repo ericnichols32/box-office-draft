@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:58:23.604Z",
+  "updatedAt": "2026-12-08T23:33:35.173Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -114,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 502.3
+      "gross": 503
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -176,7 +176,7 @@
       "title": "The Hunger Games: Sunrise on",
       "releaseDate": "Nov 20",
       "budget": 150,
-      "gross": 502.35,
+      "gross": 503,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
