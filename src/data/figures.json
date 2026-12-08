@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:29:01.374Z",
+  "updatedAt": "2026-12-08T01:58:23.604Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -40,7 +40,7 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 40,
-      "gross": 135.8,
+      "gross": 135.9,
       "pinned": [
         "budget"
       ]
@@ -109,7 +109,7 @@
     "resident-evil-2026": {
       "searchTitle": "Resident Evil (2026)",
       "budget": 75,
-      "gross": 422.7
+      "gross": 424.4
     },
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
@@ -180,20 +180,20 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
+      "id": "youcanseeeverything",
+      "title": "You Can See Everything",
+      "releaseDate": "Oct 16",
+      "budget": 7,
+      "gross": 126.8,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
+    },
+    {
       "id": "kings-warden",
       "title": "The King's Warden",
       "releaseDate": "Feb 4",
       "budget": 6.9,
       "gross": 123,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/The_King%27s_Warden_film_poster.png"
-    },
-    {
-      "id": "youcanseeeverything",
-      "title": "You Can See Everything",
-      "releaseDate": "Oct 16",
-      "budget": 7,
-      "gross": 120,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
     },
     {
       "id": "scream-7",
@@ -204,18 +204,7 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/Scream_7_%28poster%29.jpg"
     }
   ],
-  "flags": [
-    {
-      "id": "thehungergamessunriseon",
-      "kind": "new-missed-film",
-      "detail": "The Hunger Games: Sunrise on joined at +$127.4M"
-    },
-    {
-      "id": "verity",
-      "kind": "dropped-missed-film",
-      "detail": "Verity fell off the list"
-    }
-  ],
+  "flags": [],
   "candidateBudgets": {
     "minionsampmonsters": null,
     "hoppers": 150,
