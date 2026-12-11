@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:59:47.226Z",
+  "updatedAt": "2026-12-11T05:52:04.151Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -25,7 +25,7 @@
     "spiderman-bnd": {
       "searchTitle": "Spider-Man: Brand New Day",
       "budget": 225,
-      "gross": 2534
+      "gross": 2535
     },
     "paw-patrol-dino": {
       "searchTitle": "PAW Patrol: The Dino Movie",
@@ -48,7 +48,7 @@
     "godzilla-minus-zero": {
       "searchTitle": "Godzilla Minus Zero",
       "budget": 18,
-      "gross": 125.4,
+      "gross": 135.3,
       "pinned": [
         "budget"
       ]
@@ -56,7 +56,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 92.6
+      "gross": 93.4
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
@@ -114,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 507
+      "gross": 509
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -136,7 +136,7 @@
       "title": "Pegasus 3",
       "releaseDate": "Feb 17",
       "budget": 80,
-      "gross": 656.56,
+      "gross": 662.28,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Pegasus_3.jpg"
     },
     {
@@ -176,7 +176,7 @@
       "title": "The Hunger Games: Sunrise on",
       "releaseDate": "Nov 20",
       "budget": 150,
-      "gross": 507,
+      "gross": 509,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
