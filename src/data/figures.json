@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T04:23:13.560Z",
+  "updatedAt": "2026-12-14T03:47:38.402Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -15,7 +15,7 @@
     "odyssey": {
       "searchTitle": "The Odyssey (2026 Nolan)",
       "budget": 250,
-      "gross": 1808
+      "gross": 1810
     },
     "moana-2026": {
       "searchTitle": "Moana (2026 live action)",
@@ -25,7 +25,7 @@
     "spiderman-bnd": {
       "searchTitle": "Spider-Man: Brand New Day",
       "budget": 225,
-      "gross": 2535
+      "gross": 2540
     },
     "paw-patrol-dino": {
       "searchTitle": "PAW Patrol: The Dino Movie",
@@ -56,7 +56,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 95.9
+      "gross": 111.6
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
@@ -114,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 515
+      "gross": 555
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -168,7 +168,7 @@
       "title": "Project Hail Mary",
       "releaseDate": "Mar 20",
       "budget": 200,
-      "gross": 686.1,
+      "gross": 688.7,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"
     },
     {
@@ -176,7 +176,7 @@
       "title": "The Hunger Games: Sunrise on",
       "releaseDate": "Nov 20",
       "budget": 150,
-      "gross": 515,
+      "gross": 555,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
@@ -184,7 +184,7 @@
       "title": "You Can See Everything",
       "releaseDate": "Oct 16",
       "budget": 7,
-      "gross": 127.1,
+      "gross": 127.4,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
     },
     {
