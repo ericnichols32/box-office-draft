@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:47:38.402Z",
+  "updatedAt": "2026-12-15T10:03:40.395Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -15,7 +15,7 @@
     "odyssey": {
       "searchTitle": "The Odyssey (2026 Nolan)",
       "budget": 250,
-      "gross": 1810
+      "gross": 1812
     },
     "moana-2026": {
       "searchTitle": "Moana (2026 live action)",
@@ -30,7 +30,7 @@
     "paw-patrol-dino": {
       "searchTitle": "PAW Patrol: The Dino Movie",
       "budget": 40,
-      "gross": 160
+      "gross": 163.3
     },
     "insidious-bleeding": {
       "searchTitle": "Insidious: Out of the Further",
@@ -40,7 +40,7 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 40,
-      "gross": 136.9,
+      "gross": 138.1,
       "pinned": [
         "budget"
       ]
@@ -184,7 +184,7 @@
       "title": "You Can See Everything",
       "releaseDate": "Oct 16",
       "budget": 7,
-      "gross": 127.4,
+      "gross": 133.2,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
     },
     {
