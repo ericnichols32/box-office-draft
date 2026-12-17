@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:03:12.364Z",
+  "updatedAt": "2026-12-17T17:57:10.364Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -35,7 +35,7 @@
     "insidious-bleeding": {
       "searchTitle": "Insidious: Out of the Further",
       "budget": 18,
-      "gross": 171.7
+      "gross": 171.8
     },
     "clayface": {
       "searchTitle": "Clayface (2026)",
@@ -109,12 +109,12 @@
     "resident-evil-2026": {
       "searchTitle": "Resident Evil (2026)",
       "budget": 75,
-      "gross": 424.4
+      "gross": 425.7
     },
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 563
+      "gross": 565.4
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -164,20 +164,20 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Kung_Fu_Soccer.jpg"
     },
     {
+      "id": "thehungergamessunriseon",
+      "title": "The Hunger Games: Sunrise on",
+      "releaseDate": "Nov 20",
+      "budget": 150,
+      "gross": 565.4,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
+    },
+    {
       "id": "project-hail-mary",
       "title": "Project Hail Mary",
       "releaseDate": "Mar 20",
       "budget": 200,
       "gross": 689.1,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"
-    },
-    {
-      "id": "thehungergamessunriseon",
-      "title": "The Hunger Games: Sunrise on",
-      "releaseDate": "Nov 20",
-      "budget": 150,
-      "gross": 563,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
       "id": "youcanseeeverything",
