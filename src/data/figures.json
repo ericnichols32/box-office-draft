@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:43:46.945Z",
+  "updatedAt": "2026-12-19T17:01:12.129Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -40,7 +40,7 @@
     "clayface": {
       "searchTitle": "Clayface (2026)",
       "budget": 40,
-      "gross": 138.1,
+      "gross": 138.4,
       "pinned": [
         "budget"
       ]
@@ -48,7 +48,7 @@
     "godzilla-minus-zero": {
       "searchTitle": "Godzilla Minus Zero",
       "budget": 18,
-      "gross": 140,
+      "gross": 140.3,
       "pinned": [
         "budget"
       ]
@@ -56,7 +56,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 113.8
+      "gross": 114.1
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
@@ -114,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 567
+      "gross": 568
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -168,7 +168,7 @@
       "title": "The Hunger Games: Sunrise on",
       "releaseDate": "Nov 20",
       "budget": 150,
-      "gross": 567,
+      "gross": 568,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
@@ -184,7 +184,7 @@
       "title": "You Can See Everything",
       "releaseDate": "Oct 16",
       "budget": 7,
-      "gross": 134.4,
+      "gross": 134.6,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
     },
     {
@@ -257,6 +257,7 @@
     "thecatinthehat": 86,
     "disneyshexed": 200,
     "chiikawathemoviethesecre": null,
-    "avengersdoomsday": 400
+    "avengersdoomsday": 400,
+    "dunepartthree": 250
   }
 }
