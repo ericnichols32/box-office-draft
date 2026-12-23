@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:18:12.071Z",
+  "updatedAt": "2026-12-23T19:00:50.932Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -56,11 +56,11 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 121.6
+      "gross": 122.2
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
-      "budget": null,
+      "budget": 150,
       "gross": null
     },
     "michael": {
@@ -109,12 +109,12 @@
     "resident-evil-2026": {
       "searchTitle": "Resident Evil (2026)",
       "budget": 75,
-      "gross": 425.7
+      "gross": 426.2
     },
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 585.5
+      "gross": 589
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -168,7 +168,7 @@
       "title": "The Hunger Games: Sunrise on",
       "releaseDate": "Nov 20",
       "budget": 150,
-      "gross": 585.5,
+      "gross": 589,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
     },
     {
@@ -204,7 +204,13 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/Scream_7_%28poster%29.jpg"
     }
   ],
-  "flags": [],
+  "flags": [
+    {
+      "id": "avengersdoomsday",
+      "kind": "no-budget",
+      "detail": "Avengers: Doomsday has no published budget; excluded"
+    }
+  ],
   "candidateBudgets": {
     "minionsampmonsters": null,
     "hoppers": 150,
