@@ -22,7 +22,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       # When called by the daily update, the default checkout is the commit the
@@ -46,5 +46,21 @@ jobs:
         with:
           path: dist
 
+      # The Pages API intermittently reports "Found 0 artifact(s)" for an
+      # artifact that uploaded seconds earlier, which failed the deploy three
+      # times in December and left the site a day stale each time. Retrying
+      # only this step is safe: the upload above is untouched, so no second
+      # artifact appears. (Re-running the whole job from the UI does duplicate
+      # it, and then fails with "Multiple artifacts named github-pages".)
       - uses: actions/deploy-pages@v4
         id: deployment
+        continue-on-error: true
+
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy again after a transient failure
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
