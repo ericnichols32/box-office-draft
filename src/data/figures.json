@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:25:59.752Z",
+  "updatedAt": "2026-12-24T18:44:13.032Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -156,6 +156,14 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Dear_You_poster.png"
     },
     {
+      "id": "avengersdoomsday",
+      "title": "Avengers: Doomsday",
+      "releaseDate": "Dec 18",
+      "budget": 400,
+      "gross": 1253,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
+    },
+    {
       "id": "kung-fu-soccer",
       "title": "Kung Fu Soccer",
       "releaseDate": "Jul 11",
@@ -170,14 +178,6 @@
       "budget": 200,
       "gross": 689.1,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"
-    },
-    {
-      "id": "avengersdoomsday",
-      "title": "Avengers: Doomsday",
-      "releaseDate": "Dec 18",
-      "budget": 400,
-      "gross": 1171.44,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
     },
     {
       "id": "youcanseeeverything",
@@ -206,9 +206,8 @@
   ],
   "flags": [
     {
-      "id": "scream7",
-      "kind": "new-missed-film",
-      "detail": "Scream 7 joined at +$101.5M"
+      "kind": "deep-chart-unavailable",
+      "detail": "fetch failed"
     }
   ],
   "candidateBudgets": {
