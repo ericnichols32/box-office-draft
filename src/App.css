@@ -1023,6 +1023,12 @@ html, body {
   }
 }
 
+/* Who leads a bonus that is showing figures but is not decided yet. */
+.status-leader {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
 /* ── Footer ── */
 .app-footer {
   border-top: 1px solid var(--border);

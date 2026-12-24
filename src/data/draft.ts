@@ -195,6 +195,16 @@ const roster: DraftData = {
       label: 'Highest Grossing Studio WW',
       ericPick: 'Disney',
       evanPick: 'Universal',
+      // 2026 worldwide to date, summed from each studio's releases in the top
+      // 60 of the year's chart. Subsidiaries count, which is how the trades
+      // report it: Disney includes 20th Century, Universal includes Focus and
+      // Illumination, and Michael counts to Universal (Lionsgate has it
+      // domestically, Universal everywhere else) exactly as Variety counts it.
+      // Both are therefore slight undercounts: the tail outside the top 60 is
+      // not included. Held pending until the year closes.
+      ericPickGross: 4168,
+      evanPickGross: 5390,
+      holdPending: true,
       winner: 'pending',
       value: 100,
     },

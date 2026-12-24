@@ -64,6 +64,8 @@ export const BonusSection: React.FC<Props> = ({ bonuses, onGrossChange }) => {
       <div className="bonus-grid">
         {bonuses.map((bonus) => {
           const bothFilled = bonus.ericPickGross != null && bonus.evanPickGross != null;
+          // Held bonuses show who is ahead but award nothing yet.
+          const resolved = bothFilled && !bonus.holdPending;
           const ericWinning = bothFilled && bonus.ericPickGross! > bonus.evanPickGross!;
           const evanWinning = bothFilled && bonus.evanPickGross! > bonus.ericPickGross!;
           const tied = bothFilled && bonus.ericPickGross === bonus.evanPickGross;
@@ -110,9 +112,16 @@ export const BonusSection: React.FC<Props> = ({ bonuses, onGrossChange }) => {
               </div>
 
               <div className="bonus-status">
-                {bothFilled && ericWinning && <span className="status-gross-winner">Eric wins +$100M</span>}
-                {bothFilled && evanWinning && <span className="status-gross-winner">Evan wins +$100M</span>}
-                {bothFilled && tied      && <span className="status-split">🤝 SPLIT — Both Win!</span>}
+                {resolved && ericWinning && <span className="status-gross-winner">Eric wins +$100M</span>}
+                {resolved && evanWinning && <span className="status-gross-winner">Evan wins +$100M</span>}
+                {resolved && tied        && <span className="status-split">🤝 SPLIT — Both Win!</span>}
+                {bonus.holdPending && (
+                  <span className="status-pending">
+                    ⏳ PENDING
+                    {ericWinning && <span className="status-leader"> — {bonus.ericPick} ahead</span>}
+                    {evanWinning && <span className="status-leader"> — {bonus.evanPick} ahead</span>}
+                  </span>
+                )}
                 {!bothFilled && bonus.winner === 'pending' && <span className="status-pending">⏳ PENDING</span>}
                 {!bothFilled && bonus.winner === 'eric'    && <span className="status-winner-eric">🏆 Eric Wins!</span>}
                 {!bothFilled && bonus.winner === 'evan'    && <span className="status-winner-evan">🏆 Evan Wins!</span>}

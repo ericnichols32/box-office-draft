@@ -5,6 +5,7 @@ import { PlayerColumn } from './components/PlayerColumn';
 import { BonusSection } from './components/BonusSection';
 import { MissedMovies } from './components/MissedMovies';
 import { SORT_OPTIONS, defaultDirFor, type SortKey, type SortDir } from './utils/sortMovies';
+import { effectiveWinner } from './utils/bonuses';
 import { CombinedList } from './components/CombinedList';
 import type { Movie, PredictionBonus } from './types';
 
@@ -52,15 +53,6 @@ function applyBonusOverrides(bonuses: PredictionBonus[], overrides: BonusOverrid
       evanPickGross: 'evanPickGross' in ov ? ov.evanPickGross : b.evanPickGross,
     };
   });
-}
-
-function effectiveWinner(b: PredictionBonus): 'eric' | 'evan' | 'both' | 'pending' {
-  if (b.ericPickGross != null && b.evanPickGross != null) {
-    if (b.ericPickGross > b.evanPickGross) return 'eric';
-    if (b.evanPickGross > b.ericPickGross) return 'evan';
-    return 'both';
-  }
-  return b.winner;
 }
 
 function calcTotal(movies: Movie[], bonuses: PredictionBonus[], player: 'eric' | 'evan') {

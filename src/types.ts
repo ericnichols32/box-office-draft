@@ -18,6 +18,9 @@ export interface PredictionBonus {
   ericPickGross?: number | null;  // current gross of Eric's pick, in millions
   evanPickGross?: number | null;  // current gross of Evan's pick, in millions
   winner: 'eric' | 'evan' | 'both' | 'pending';
+  // Figures are in, but the race is not over: show them and who leads, while
+  // the bonus stays PENDING and pays nobody.
+  holdPending?: boolean;
   value: number; // in millions
 }
 

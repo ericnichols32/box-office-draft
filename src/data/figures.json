@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:00:50.932Z",
+  "updatedAt": "2026-12-24T15:25:59.752Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -25,7 +25,7 @@
     "spiderman-bnd": {
       "searchTitle": "Spider-Man: Brand New Day",
       "budget": 225,
-      "gross": 2541
+      "gross": 2542
     },
     "paw-patrol-dino": {
       "searchTitle": "PAW Patrol: The Dino Movie",
@@ -56,7 +56,7 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 122.2
+      "gross": 123
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
@@ -118,7 +118,7 @@
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
-      "budget": null,
+      "budget": 50,
       "gross": null
     }
   },
@@ -164,14 +164,6 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Kung_Fu_Soccer.jpg"
     },
     {
-      "id": "thehungergamessunriseon",
-      "title": "The Hunger Games: Sunrise on",
-      "releaseDate": "Nov 20",
-      "budget": 150,
-      "gross": 589,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg"
-    },
-    {
       "id": "project-hail-mary",
       "title": "Project Hail Mary",
       "releaseDate": "Mar 20",
@@ -180,11 +172,19 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"
     },
     {
+      "id": "avengersdoomsday",
+      "title": "Avengers: Doomsday",
+      "releaseDate": "Dec 18",
+      "budget": 400,
+      "gross": 1171.44,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
+    },
+    {
       "id": "youcanseeeverything",
       "title": "You Can See Everything",
       "releaseDate": "Oct 16",
       "budget": 7,
-      "gross": 137.2,
+      "gross": 137.6,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg"
     },
     {
@@ -192,11 +192,11 @@
       "title": "The King's Warden",
       "releaseDate": "Feb 4",
       "budget": 6.9,
-      "gross": 123,
+      "gross": 124.72,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/The_King%27s_Warden_film_poster.png"
     },
     {
-      "id": "scream-7",
+      "id": "scream7",
       "title": "Scream 7",
       "releaseDate": "Feb 27",
       "budget": 45,
@@ -206,9 +206,9 @@
   ],
   "flags": [
     {
-      "id": "avengersdoomsday",
-      "kind": "no-budget",
-      "detail": "Avengers: Doomsday has no published budget; excluded"
+      "id": "scream7",
+      "kind": "new-missed-film",
+      "detail": "Scream 7 joined at +$101.5M"
     }
   ],
   "candidateBudgets": {
@@ -264,6 +264,7 @@
     "disneyshexed": 200,
     "chiikawathemoviethesecre": null,
     "avengersdoomsday": 400,
-    "dunepartthree": 250
+    "dunepartthree": 250,
+    "scream7": 45
   }
 }

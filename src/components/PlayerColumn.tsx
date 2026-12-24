@@ -1,6 +1,7 @@
 import type { Movie, PredictionBonus } from '../types';
 import { MovieRow } from './MovieRow';
 import { isReleased, needsFigures } from '../utils/release';
+import { bonusTotalFor } from '../utils/bonuses';
 import { sortMovies, type SortKey, type SortDir } from '../utils/sortMovies';
 
 interface Props {
@@ -49,13 +50,7 @@ export const PlayerColumn: React.FC<Props> = ({
     return sum + (p !== null ? p : 0);
   }, 0);
 
-  const bonusTotal = bonuses.reduce((sum, b) => {
-    const w = (b.ericPickGross != null && b.evanPickGross != null)
-      ? (b.ericPickGross > b.evanPickGross ? 'eric' : b.evanPickGross > b.ericPickGross ? 'evan' : 'both')
-      : b.winner;
-    if (w === player || w === 'both') return sum + b.value;
-    return sum;
-  }, 0);
+  const bonusTotal = bonusTotalFor(bonuses, player);
 
   const total = movieTotal + bonusTotal;
   const released = countReleased(movies);

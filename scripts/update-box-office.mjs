@@ -174,6 +174,19 @@ async function main() {
   // ── 2. Discover films nobody drafted ─────────────────────────────────────
   console.log('Checking the highest-grossing table for films neither player drafted...');
   const draftedNorm = new Set(ids.map((id) => normalizeTitle(figures.drafted[id].searchTitle)));
+
+  /**
+   * The chart cuts long titles off mid-word with no marker at all: "The Hunger
+   * Games: Sunrise on the Reaping" arrives as "The Hunger Games: Sunrise on",
+   * which failed an exact drafted check and offered Evan's own pick back as a
+   * film neither player drafted. Compare by prefix too, long enough that two
+   * different films cannot collide.
+   */
+  const MIN_PREFIX = 12;
+  const isDrafted = (key) =>
+    draftedNorm.has(key) ||
+    (key.length >= MIN_PREFIX &&
+      [...draftedNorm].some((d) => d.startsWith(key) || key.startsWith(d)));
   const table = await fetchTopGrossing(SEASON);
 
   // Candidates: anything in the ranked table that is not drafted, plus every
@@ -182,7 +195,7 @@ async function main() {
   const candidates = new Map();
   for (const m of figures.missed ?? []) candidates.set(m.id, { ...m });
   for (const row of table) {
-    if (draftedNorm.has(normalizeTitle(row.title))) continue;
+    if (isDrafted(normalizeTitle(row.title))) continue;
     const id = normalizeTitle(row.title).slice(0, 40) || row.title.toLowerCase();
     const existing = [...candidates.values()].find((c) => normalizeTitle(c.title) === normalizeTitle(row.title));
     if (existing) {
@@ -205,8 +218,24 @@ async function main() {
     let lookups = 0;
     for (const row of deep.slice(0, DEEP_CHART_ROWS)) {
       const key = normalizeTitle(row.title);
-      if (!key || draftedNorm.has(key)) continue;
-      if ([...candidates.values()].some((c) => normalizeTitle(c.title) === key)) continue;
+      if (!key || isDrafted(key)) continue;
+      // A film in BOTH tables arrives from the ten-deep one with no budget, and
+      // skipping it here left that null in place — so Avengers: Doomsday was
+      // dropped as "no published budget" while this chart knew its $400M and a
+      // +$171M profit. Fill the gap instead of skipping.
+      const already = [...candidates.values()].find((c) => normalizeTitle(c.title) === key);
+      if (already) {
+        if (already.budget == null) {
+          if (!(key in figures.candidateBudgets) && lookups < MAX_NEW_LOOKUPS_PER_RUN) {
+            lookups++;
+            figures.candidateBudgets[key] = (await fetchFigures(`${row.title} ${SEASON} film`, SEASON)).budget;
+          }
+          const cached = figures.candidateBudgets[key];
+          if (cached != null) already.budget = cached;
+        }
+        already.gross = Math.max(already.gross ?? 0, row.gross);
+        continue;
+      }
 
       if (!(key in figures.candidateBudgets)) {
         if (lookups >= MAX_NEW_LOOKUPS_PER_RUN) continue; // picked up on a later run
