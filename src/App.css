@@ -986,6 +986,43 @@ html, body {
   background: rgba(245, 200, 66, 0.14);
 }
 
+/* ── Narrow screens ──
+   A row is poster + title + a fixed 192px block of figures. On a phone that
+   leaves the title nothing: it was squeezed to 0px in Top Missed Movies (which
+   also carries a rank) and to 39px in the player columns, so titles wrapped one
+   letter per line. Below this width the figures drop to their own full-width
+   line and the title gets the first line to itself. */
+@media (max-width: 520px) {
+  .movie-row {
+    flex-wrap: wrap;
+  }
+
+  .movie-info {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .movie-date-row {
+    justify-content: flex-start;
+  }
+
+  .movie-figures {
+    flex: 1 0 100%;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .column-totals .movie-figures {
+    flex: 1 0 auto;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
 /* ── Footer ── */
 .app-footer {
   border-top: 1px solid var(--border);
