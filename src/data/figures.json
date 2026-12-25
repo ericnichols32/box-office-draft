@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:44:13.032Z",
+  "updatedAt": "2026-12-25T18:43:53.457Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -56,12 +56,12 @@
     "focker-in-law": {
       "searchTitle": "Focker In Law",
       "budget": 90,
-      "gross": 123
+      "gross": 124
     },
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
       "budget": 150,
-      "gross": null
+      "gross": 5.6
     },
     "michael": {
       "searchTitle": "Michael (2026 Jackson biopic)",
@@ -114,7 +114,7 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 589
+      "gross": 590.7
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
@@ -160,7 +160,7 @@
       "title": "Avengers: Doomsday",
       "releaseDate": "Dec 18",
       "budget": 400,
-      "gross": 1253,
+      "gross": 1277.74,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
     },
     {
@@ -204,12 +204,7 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/Scream_7_%28poster%29.jpg"
     }
   ],
-  "flags": [
-    {
-      "kind": "deep-chart-unavailable",
-      "detail": "fetch failed"
-    }
-  ],
+  "flags": [],
   "candidateBudgets": {
     "minionsampmonsters": null,
     "hoppers": 150,
