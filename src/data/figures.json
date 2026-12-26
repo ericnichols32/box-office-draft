@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:43:53.457Z",
+  "updatedAt": "2026-12-26T17:41:34.398Z",
   "note": "Machine-managed by scripts/update-box-office.mjs (Wikipedia, no API key). Money in USD millions. searchTitle is the real release title used for lookups. pinned fields are human decisions the job must not overwrite.",
   "drafted": {
     "mario-galaxy": {
@@ -61,7 +61,7 @@
     "jumanji-sequel": {
       "searchTitle": "Jumanji: Open World",
       "budget": 150,
-      "gross": 5.6
+      "gross": 26
     },
     "michael": {
       "searchTitle": "Michael (2026 Jackson biopic)",
@@ -114,12 +114,12 @@
     "hunger-games-sequel": {
       "searchTitle": "The Hunger Games: Sunrise on the Reaping",
       "budget": 150,
-      "gross": 590.7
+      "gross": 591.4
     },
     "werwulf": {
       "searchTitle": "Werwulf (2026 Eggers)",
       "budget": 50,
-      "gross": null
+      "gross": 9.3
     }
   },
   "missed": [
@@ -148,20 +148,20 @@
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/Backrooms_%28film%29_poster.jpg"
     },
     {
+      "id": "avengersdoomsday",
+      "title": "Avengers: Doomsday",
+      "releaseDate": "Dec 18",
+      "budget": 400,
+      "gross": 1320,
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
+    },
+    {
       "id": "dear-you",
       "title": "Dear You",
       "releaseDate": "Apr 30",
       "budget": 2.06,
       "gross": 295.5,
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Dear_You_poster.png"
-    },
-    {
-      "id": "avengersdoomsday",
-      "title": "Avengers: Doomsday",
-      "releaseDate": "Dec 18",
-      "budget": 400,
-      "gross": 1277.74,
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
     },
     {
       "id": "kung-fu-soccer",
